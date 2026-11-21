@@ -14,7 +14,6 @@
 	--sidebar-width: 225px;
 	--radius: 0px;
 	--transition: 0.25s ease;
-	scroll-behavior: smooth;
 }
 
 * {
@@ -24,11 +23,6 @@
 }
 
 ::selection {
-	background: var(--highlight);
-	color: var(--primary-accent);
-}
-
-::-moz-selection {
 	background: var(--highlight);
 	color: var(--primary-accent);
 }
@@ -60,24 +54,18 @@ a {
 	outline: none;
 }
 
-a:focus {
+a:focus,
+a:active {
 	background: none !important;
 }
 
 a:active {
-	background: none !important;
 	color: inherit;
 }
 
-a:focus-visible,
-button:focus-visible {
+a:focus-visible {
 	outline: 2px solid var(--highlight);
 	outline-offset: 3px;
-}
-
-img {
-	max-width: 100%;
-	display: block;
 }
 
 /* ---------- Desktop Sidebar ---------- */
@@ -99,7 +87,8 @@ img {
 	scrollbar-width: none;
 }
 
-.sidebar::-webkit-scrollbar {
+.sidebar::-webkit-scrollbar,
+.nav-list::-webkit-scrollbar {
 	display: none;
 }
 
@@ -125,14 +114,11 @@ img {
 .brand-avatar {
 	width: 46px;
 	height: 46px;
-	min-width: 46px;
-	min-height: 46px;
 	border-radius: 50%;
 	object-fit: cover;
 	border: 2px solid var(--highlight);
 	box-shadow: 0 0 0 1px var(--accent);
 	flex-shrink: 0;
-	display: inline-block;
 	background-color: var(--bg);
 }
 
@@ -140,7 +126,6 @@ img {
 	color: var(--primary-accent);
 	font-size: 1.5rem;
 	line-height: 1.15;
-	letter-spacing: 1px;
 }
 
 /* Social icons base styling */
@@ -160,7 +145,6 @@ img {
 }
 
 .sidebar-social a:hover {
-	color: var(--primary-accent);
 	border-color: var(--highlight);
 	background: var(--highlight);
 	transform: translateY(-2px);
@@ -174,8 +158,6 @@ img {
 }
 
 .desktop-social {
-	display: flex;
-	justify-content: flex-start;
 	gap: 0.75rem;
 	padding-left: 0.9rem;
 	margin-top: 0.6rem;
@@ -226,12 +208,7 @@ img {
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
-	-webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
 	transition: color var(--transition), padding-left var(--transition), letter-spacing var(--transition);
-}
-
-.nav-list a:active {
-	background: none !important;
 }
 
 .nav-list a::before {
@@ -271,23 +248,21 @@ img {
 .content {
 	flex: 1;
 	padding: 3rem;
-	max-width: auto;
-	margin-inline: auto;
 }
 
 .hero {
-	padding: 2rem 0rem 2rem;
+	padding: 2rem 0;
 	display: flex;
 }
 
-.hero-text {
-	max-width: auto;
-}
-
-.hero-text h2 {
+.hero h2 {
 	max-width: 720px;
 	background-color: var(--highlight);
 	padding: 0.2rem;
+	color: var(--primary-accent);
+	font-size: 3rem;
+	margin-bottom: 1.5rem;
+	line-height: 1.05;
 }
 
 .hero hr {
@@ -295,13 +270,6 @@ img {
 	border-top: 2px solid var(--accent);
 	box-shadow: 0 1px 0 0 var(--highlight);
 	margin-bottom: 1.5rem;
-}
-
-.hero h2 {
-	color: var(--primary-accent);
-	font-size: 3rem;
-	margin-bottom: 1.5rem;
-	line-height: 1.05;
 }
 
 .hero p {
@@ -321,17 +289,6 @@ img {
 	display: flex;
 	gap: 1rem;
 	flex-wrap: wrap;
-}
-
-.hero-actions a {
-	background-color: var(--accent);
-	color: #ffffff;
-}
-
-.hero-actions a:hover,
-.hero-actions:focus {
-	color: var(--primary-accent);
-	background-color: var(--highlight);
 }
 
 .button {
@@ -384,16 +341,22 @@ img {
 	gap: 1rem;
 }
 
+/* Shared surface: panels, cards and timeline (earth) cards */
+.panel,
+.card,
+.earth-card {
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-left: 3px solid var(--accent);
+	border-radius: var(--radius);
+	box-shadow: 0 10px 30px var(--shadow);
+	transition: border-left-color var(--transition), border-right-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
 .panel,
 .card {
 	position: relative;
-	background: var(--panel);
-	border: 1px solid var(--border);
-	border-radius: var(--radius);
 	padding: 2rem;
-	box-shadow: 0 10px 30px var(--shadow);
-	border-left: 3px solid var(--accent);
-	transition: border-left-color var(--transition), border-right-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 /* Reserved right spacing so text never overlaps top-right badge */
@@ -408,10 +371,15 @@ img {
 }
 
 .panel:hover,
-.card:hover {
-	border-left: 4px solid var(--accent);
+.card:hover,
+.earth-card:hover {
 	border-right: 3px solid var(--highlight);
 	box-shadow: 0 12px 30px var(--shadow), -2px 0 12px rgba(240, 180, 84, 0.2);
+}
+
+.panel:hover,
+.card:hover {
+	border-left: 4px solid var(--accent);
 	transform: translateY(-3px);
 }
 
@@ -423,10 +391,24 @@ img {
 	margin-top: 1.5rem;
 }
 
-.grid {
+/* Grids: shared layout, per-grid columns */
+.grid,
+.skills,
+.comms-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 	gap: 1.5rem;
+}
+
+.grid {
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.skills {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+.comms-grid {
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
 .card h3 {
@@ -438,7 +420,10 @@ img {
 .card p {
 	color: var(--muted);
 }
-.project-link {
+
+/* Underlined accent links (project + friend links) */
+.project-link,
+.friend {
 	color: var(--accent);
 	text-decoration: underline;
 }
@@ -452,7 +437,6 @@ img {
 	background: var(--highlight);
 	padding: 0.15rem 0.55rem;
 	letter-spacing: 0.04em;
-	display: inline-block;
 	transition: background-color var(--transition), color var(--transition);
 }
 
@@ -470,21 +454,21 @@ img {
 	color: #FFFFFF;
 }
 
-.skills {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 1.5rem;
+/* Skill + comms icons */
+.skill-icon,
+.comms-icon {
+	color: var(--accent);
+	transition: transform var(--transition), color var(--transition);
 }
 
 .skill-icon {
 	width: 30px;
 	height: 30px;
-	color: var(--accent);
 	margin-bottom: 1rem;
-	transition: transform var(--transition), color var(--transition);
 }
 
-.card:hover .skill-icon {
+.card:hover .skill-icon,
+.card:hover .comms-icon {
 	transform: translateY(-2px);
 	color: var(--primary-accent);
 }
@@ -497,15 +481,18 @@ img {
 	}
 }
 
-/* ---------- Multiverse & Time Vault Subtitles ---------- */
+/* ---------- Subtitles (Multiverse, Time Vault, Comms) ---------- */
 
 .multiverse-subtitle,
-.vault-subtitle {
+.vault-subtitle,
+.comms-subtitle {
 	color: var(--muted);
 	font-style: italic;
 	margin-top: 0.5rem;
 	font-size: 0.95rem;
 }
+
+/* ---------- Multiverse (timeline) ---------- */
 
 .earth-list {
 	display: flex;
@@ -514,18 +501,7 @@ img {
 }
 
 .earth-card {
-	background: var(--panel);
-	border: 1px solid var(--border);
-	border-left: 3px solid var(--accent);
-	border-radius: var(--radius);
-	box-shadow: 0 10px 30px var(--shadow);
 	overflow: hidden;
-	transition: border-left-color var(--transition), border-right-color var(--transition), box-shadow var(--transition);
-}
-
-.earth-card:hover {
-	border-right: 3px solid var(--highlight);
-	box-shadow: 0 12px 30px var(--shadow), -2px 0 12px rgba(240, 180, 84, 0.2);
 }
 
 .earth-card[open] {
@@ -549,7 +525,6 @@ img {
 }
 
 .earth-arrow {
-	display: inline-block;
 	color: #000000;
 	font-size: 0.7rem;
 	transition: transform var(--transition);
@@ -557,7 +532,6 @@ img {
 
 .earth-card[open] .earth-arrow {
 	transform: rotate(90deg);
-	color: #000000;
 }
 
 .earth-tag {
@@ -626,43 +600,14 @@ img {
 	font-size: 0.95rem;
 }
 
-@media (max-width: 600px) {
-	.earth-summary {
-		padding: 1rem 1.25rem;
-	}
-}
-
 /*-------------------------------- FRIEND LIST -----------------------------------*/
 
 .friend-list {
 	list-style: lower-greek;
-	padding: 0rem 1.5rem 1.5rem 1.5rem;
-}
-
-.friend {
-	color: var(--accent);
-	text-decoration: underline;
-}
-
-.friend :hover :focus {
-	color: var(--highlight);
-	text-decoration: underline;
+	padding: 0 1.5rem 1.5rem;
 }
 
 /* ---------- Comms ---------- */
-
-.comms-subtitle {
-	color: var(--muted);
-	font-style: italic;
-	margin-top: 0.5rem;
-	font-size: 0.95rem;
-}
-
-.comms-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-	gap: 1.5rem;
-}
 
 /* Comms cards: only what differs from the base .card (layout, padding, hover edge colour) */
 .comms-grid .card {
@@ -678,8 +623,6 @@ img {
 
 .comms-icon {
 	display: inline-flex;
-	color: var(--accent);
-	transition: color var(--transition), transform var(--transition);
 }
 
 .comms-icon svg {
@@ -687,16 +630,10 @@ img {
 	height: 26px;
 }
 
-.card:hover .comms-icon {
-	color: var(--primary-accent);
-	transform: translateY(-2px);
-}
-
 .comms-grid .card h3 {
 	font-size: 1.05rem;
 	color: var(--text);
 	margin-bottom: 0;
-	transition: color var(--transition);
 }
 
 .comms-grid .card:hover h3 {
@@ -733,22 +670,16 @@ img {
 	}
 
 	.sidebar {
-		position: -webkit-sticky;
-		position: sticky;
-		top: 0;
 		width: 100%;
 		height: auto;
 		border-right: none;
 		border-bottom: 3px solid var(--accent);
 		box-shadow: 0 4px 14px rgba(43, 36, 28, 0.12);
-		margin-bottom: 0;
-		padding: 0.65rem 0.85rem 0.45rem 0.85rem;
+		padding: 0.65rem 0.85rem 0.45rem;
 		z-index: 9999;
 		background: rgba(237, 227, 208, 0.96);
 		backdrop-filter: blur(14px);
 		-webkit-backdrop-filter: blur(14px);
-		display: flex;
-		flex-direction: column;
 		gap: 0.45rem;
 	}
 
@@ -756,13 +687,14 @@ img {
 		display: flex;
 	}
 
-	.sidebar-extra {
+	.sidebar-extra,
+	.sidebar-footer {
 		display: none;
 	}
 
 	/* Gold line below name/avatar */
 	.brand {
-		padding: 0 0 0.45rem 0;
+		padding: 0 0 0.45rem;
 		margin-bottom: 0;
 		border-bottom: 1.5px solid var(--highlight);
 		box-shadow: 0 1px 2px rgba(240, 180, 84, 0.18);
@@ -775,28 +707,16 @@ img {
 	.brand-avatar {
 		width: 36px;
 		height: 36px;
-		min-width: 36px;
-		min-height: 36px;
 	}
 
 	/* Horizontal swipeable nav */
 	.nav-list {
 		display: flex;
-		flex-direction: row;
-		flex-wrap: nowrap;
 		overflow-x: auto;
 		gap: 0.45rem;
 		margin-top: 0;
 		padding-bottom: 0.15rem;
-		-webkit-overflow-scrolling: touch;
 		scrollbar-width: none;
-		-ms-overflow-style: none;
-	}
-
-	.nav-list::-webkit-scrollbar {
-		display: none !important;
-		width: 0 !important;
-		height: 0 !important;
 	}
 
 	.nav-list li {
@@ -809,9 +729,7 @@ img {
 
 	.nav-list a {
 		white-space: nowrap;
-		display: inline-block;
 		padding: 0.35rem 0.75rem;
-		font-family: "Josefin Sans", system-ui, sans-serif;
 		font-size: 0.74rem;
 		font-weight: 700;
 		color: var(--primary-accent);
@@ -833,66 +751,38 @@ img {
 		color: var(--primary-accent);
 	}
 
-	.sidebar-footer {
-		display: none;
-	}
-
 	.content {
 		padding: 1.5rem 1rem;
 	}
 
 	.hero {
-		min-height: auto;
 		padding: 1.5rem 0;
-	}
-
-	/* Flush alignment for action buttons on mobile */
-	.hero-actions {
-		flex-direction: row;
-		align-items: flex-start;
-		margin: 0;
-	}
-
-	.button,
-	.button-compact {
-		width: fit-content;
-		margin: 0;
 	}
 
 	/* Keep Pipeline header title and button side-by-side on mobile */
 	.pipeline-header {
-		display: flex !important;
-		flex-direction: row !important;
-		justify-content: space-between !important;
-		align-items: center !important;
-		flex-wrap: nowrap !important;
-		gap: 0.75rem !important;
+		flex-wrap: nowrap;
+		gap: 0.75rem;
 	}
 
 	.pipeline-header h2 {
 		font-size: 1.65rem;
-		margin-bottom: 0;
 	}
 
 	.pipeline-header .button-compact {
 		padding: 0.45rem 0.85rem;
 		font-size: 0.75rem;
 		white-space: nowrap;
-		margin: 0;
 		flex-shrink: 0;
 	}
 
 	/* Force identical 2-line structure across all Multiverse timeline summaries */
 	.earth-summary {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
 		gap: 0.6rem 0.85rem;
 	}
 
 	.earth-title {
 		flex-basis: 100%;
-		width: 100%;
 		margin-top: 0.2rem;
 	}
 
@@ -928,4 +818,9 @@ img {
 	.vault-card {
 		padding-right: 5.25rem;
 	}
+
+	.earth-summary {
+		padding: 1rem 1.25rem;
+	}
 }
+
