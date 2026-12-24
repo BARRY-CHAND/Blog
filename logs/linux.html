@@ -4,140 +4,331 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="">
-	<title></title>
-	<link rel="stylesheet" href="log-style.css">
+	<meta name="description"
+		content="A personal account of discovering Linux, moving to CachyOS, and finding my way into Hyprland.">
+	<title>I Use Arch BTW — Linux Journey</title>
+
+	<link rel="stylesheet" href="../style.css">
+
+	<link rel="stylesheet" href="log.css">
 </head>
 
 <body>
 	<main class="log-entry">
 		<a href="../logs.html" class="back-home">Back to vault</a>
-		<header class="log-entry-header">
-			<time class="log-timestamp" datetime="2026-12-25">Tuesday, 25 Dec 2026</time>
-			
-			<h1>I USE ARCH BTW</h1>
-		</header>
+
+		<article>
+			<header class="log-entry-header">
+				<time class="log-timestamp" datetime="2026-12-24">Friday, 24 Dec 2026</time>
+				<h1>I USE ARCH BTW</h1>
+				<p class="log-subtitle">Entry No. 05 — My journey into the world of Linux.</p>
+			</header>
 
 			<div class="log-body">
-				<h2>Intro</h2>
-				
-				<p>
-					This is entry number 5, being about my process and progress in linux after started using it. 
-				</p>
-			</div>
+				<section aria-labelledby="intro">
+					<h2 id="intro">Intro</h2>
+					<p>
+						This is entry number five, and it's about my process and progress
+						since I started using Linux.
+					</p>
 
-			<div class="log-body">
-				<h2>What is Linux ?</h2>
-				
-				<p>
-					For those who don't know, Linux is kernel for many opertaying systems, commonly and more generally known as one of the available opertating system among Windows and macOS (getting the spelling right, a fello peer advised to get it right). For some it is the blessing in paradise to use and experience it, for rest not to use it is considered as blessing.
-					
-					<br>
+					<p>
+						<b><i>How to spot a Linux user? - You don't they will tell themselves.</i></b>
+					</p>
+				</section>
 
-					Linux was created in the flag end on 1991, by Linus Torvalds &em arguably one of the greatest programmer of our time &em and since then its development is accounted by a variety of people and communities.
-				</p>
-			</div>
+				<section aria-labelledby="first-encounter">
+					<h2 id="first-encounter">My Intro to Linux</h2>
+					<p>
+						My introduction — or revelation — to Linux is mainly attributed to
+						two guys I spent the greater part of my freshman year with:
+						Dhinakaran (Dino) and Dhayalan (Theo - DK). They took their chances
+						at explaining what it was.
+					</p>
+					<p>
+						As you can probably guess, I didn't understand much. But one point
+						stuck with me: Linux is important in cybersecurity, which, for
+						better or worse, is my major. So I started looking into it — not
+						exactly as an option, but as a step I needed to take.
+					</p>
+				</section>
 
-			<div class="log-body">
-				<h2>My Intro to Linux</h2>
+				<section aria-labelledby="baby-steps">
+					<h2 id="baby-steps">Baby Steps — WSL and Pop!_OS</h2>
+					<p>
+						I started researching Linux and came across WSL (Windows Subsystem
+						for Linux) — Linux inside Windows. Ironic name, I guess. I stuck
+						with it for a while, learning a few basic commands, though I mostly
+						used it for playing games.
+					</p>
+					<p>
+						The actual reason I stuck with WSL, though, was that I was afraid
+						of Linux. And I suspect plenty of people feel the same way; most
+						of us just don't acknowledge it.
+					</p>
+					<p>
+						Then, one fine day, my brother, Megarshith, and I decided to
+						<em>gamble</em> and installed Pop!_OS — a Debian-based distribution —
+						on my mom's hard drive. We managed it on the first try, even though
+						we'd previously failed to install another distro, ParrotOS (Dino
+						likes it).
+					</p>
+					<p>
+						Jokes aside, we tinkered with the system and experienced a fresh
+						breath of air with COSMIC as the desktop environment. We predicted
+						it would catch on with users, and I think we might have been right.
+					</p>
+				</section>
 
-				<p>
-					My introduction or a revelation to linux is mainly attributed to the two guys, who I spent the greater part of my freshman year with, Dhinakaran (Dino) and Dhayalan (Theo - DK), who took their chances at explaining what it is.
+				<section aria-labelledby="the-test">
+					<h2 id="the-test">The Test</h2>
+					<p>
+						After spending some time tinkering with Pop!_OS on that external
+						hard drive, we ran into a rather unpleasant situation. Windows
+						started acting up while gaming. The entire system would practically
+						freeze, leaving us staring at the screen, waiting for something to
+						happen.
+					</p>
+					<p>
+						At that point, we had two choices: continue putting up with Windows
+						or finally take the leap.
+					</p>
+					<p>We chose the latter.</p>
+					<p>
+						A wise man once told me that if you wanted to teach someone to speak
+						better English, you could simply drop them off in England or New
+						York. The idea was simple: <strong>survival</strong>. And apparently,
+						I decided to apply that philosophy to operating systems.
+					</p>
+					<p>
+						So, Pop!_OS was installed on my laptop. Well, not for long.
+					</p>
+					<p>
+						Somewhere along the way, Pop!_OS transformed into CachyOS. I'd
+						heard that it offered a better gaming experience, and naturally,
+						curiosity got the better of me. One thing led to another, and there
+						I was, running an Arch-based distribution.
+					</p>
+					<p>
+						Looking back, it was a rather questionable decision for someone who
+						was still figuring out what Linux actually was. But hey, as Tony
+						Stark would probably put it, sometimes you just have to make your
+						own luck.
+					</p>
+					<p>And that was the beginning of something much bigger.</p>
+				</section>
 
-					<br>
+				<section aria-labelledby="welcome-to-the-void">
+					<h2 id="welcome-to-the-void">Welcome to the Void</h2>
+					<p>
+						Getting Linux installed was one thing. Actually learning to use it
+						was an entirely different battle.
+					</p>
+					<p>
+						My first real introduction to desktop environments came around this
+						time. I'd already spent some time with COSMIC, KDE and GNOME, each
+						offering its own way of interacting with the system. But apparently,
+						that wasn't enough for me.
+					</p>confusing
+					<p>I wanted something different.</p>
+					<p><strong>Enter Hyprland.</strong></p>
+					<p>
+						A dynamic tiling compositor for Wayland, known for its
+						customisation, animations and the rather intimidating black void
+						that greets you when you first launch it.
+					</p>
+					<p>
+						Naturally, I thought it looked cool. So, without giving much thought
+						to whether I was ready for it, I installed it.
+					</p>
+					<p>
+						And just like that, I went from having a familiar desktop with
+						icons and panels to a screen where practically everything depended
+						on keyboard shortcuts and configuration files.
+					</p>
+					<p>
+						No hand-holding. No familiar desktop to fall back on. Just me, a
+						terminal and a whole lot of things I didn't understand.
+					</p>
+					<p>
+						It was almost like stepping into the Speed Force. Everything was
+						unfamiliar, overwhelming and moving faster than I could comprehend.
+						But persisted coz Tony stark said <i>Sometimes we should run before
+							we can walk</i>
+					</p>
+					<p>
+						But that's the thing about curiosity. Sometimes it gets you into
+						situations you have absolutely no business being in. And sometimes,
+						those turn out to be the best decisions you make.
+					</p>
+					<p class="section-ending">Welcome to the void.</p>
+				</section>
 
-					As you can probably guess, I didn't understand. But the only importtant point that striked me is that its importtant for cybersecurity which for better or worse is my major. So i started looking into it.
-				</p>
-				
-			</div>
+				<section class="log-body">
+					<h2>The Learning Curve</h2>
+					<p>
+						The learning curve of Linux usually starts normally for a majority of distros is pretty much
+						normal and easier to make transition from windows and learn. After some point of decently
+						comfortable time, there arrives a time in which you will be pushed to enter the terminal at a
+						point of time.
 
-			<div class="log-body">
-				<h2>Baby steps</h2>
+					<p>
+						And this time you can't avoid it.
+					</p>
 
-				<p>
-					I started researching about linux, I found out about WSL (Windows Subsystem for Linux) ie linux inside Windows, ironical name I guess. I sticked to it for a while, learning some basic commands majorly stayed for playing games.
+					</p>
+					<p>
+						During that period of time, You are definitely using AI even if don't want to, just pasting what
+						it gives you without flinching or having a second thought. Then if you are lucky your issues
+						will be sorted and you will be happy, if not you procede to copy another sequence of commands
+						but you will eventually get there.
+					</p>
+					<p>
+						After some time or some months eventually doing these again and agian, you will begin to realise
+						that now you are able to understand what these command do when excecuted and with some learning
+						practices you can now procede to do some work in your terminal.
+					</p>
+					<p>
+						I exactly kind of flowed to this point and found my glorious purpose and sat in my throne
+						(another reference) but I will be holding my system together instead of different timelines.
+						After some period of time, I reached a state where I was completing my work faster and using
+						my laptop more efficient than I ever did in Windows, more like unleashing the full power of
+						my laptop (not myself lol).
+					</p>
+				</section>
 
-					<br>
+				<section class="log-body">
+					<h2>The Addiction</h2>
+					<p>
+						During the period where I used CachyOS and Hyprland, I became addicted on using the piece of
+						hardware that I owned more efficiently and more cautiously. I began constantly monitoring the
+						battery, RAM usage and compared it with the values in windows, understanding what it had been
+						holding away.
+					</p>
+					<p>
+						And Hyprland is a compositor or desktop environment which enables a very very huge amount of
+						customizations, i began tinkering with it to make my own config from the one I stole from
+						github, and make it mine. It was good but this may influence in a bad way, as many start
+						spending more time in the looks of it and lag behind in the productivity section which is not
+						really advised by me.
+					</p>
+				</section>
 
-					Then one fine day, me and my brother &mdash Megarshith &mdash decided to play gambling and installed PopOS a debian based distro in my mom's harddrive. We achieved this feat in the first try even though we have failed in installing another distro, ParrotOS (Dino likes it). But failures aside, we both tinkered many in the system and we experienced a fresh breath of air for us with cosmic as a desktop environment, more on that later.
-				</p>
-			</div>
+				<section aria-labelledby="my-sources">
+					<h2 id="my-sources">My Sources</h2>
+					<p>
+						There are plenty of YouTubers putting out amazing Linux content.
+						A few creators helped me wrap my head around the overwhelming
+						amount of knowledge out there.
+					</p>
 
-			<div class="log-body">
-				<h2>The Test</h2>
-				<p>
-					After some tinkering with PopOS in that drive, we encountered a wierd problem in windows while gaming, something happened and my whole is lagging waiting for something to show up. As we were in a vulnerable position as we used the hard drive, we decided that it is time to install Linux. A wise man once said to me, If I want to teach you to speak better English, I can just drop you off in England or New York, the point being <b>Survival</b>. Keeping this is mind, we decided to install PopOs in my lap.
-
-					<br>
-
-					Conveying the rest of the story short, PopOs transforme to CachyOS, heard it was better for gaming than PopOS and we went right onto it where I got my inro to the knowledge of desktop environments which means the gui part of the operating systems which is responsible for various tabs opening in operating system.
-				</p>
-
-				<p>
-					Due to my extraordinary curiosity, I decided that I could use hyprland as my window manager which is tiling window manager for wayland (the more you know the more insane you become). Apparently this was not for beginners it seems, so I installed it. I'm not going in deep into this as this would be a boring read, it already is I guess.
-				</p>
-			</div>
-
-			<div class="log-body">
-				<h2>The Effect</h2>
-				<p>
-					At starting using linux can push you into a pretty vulnerable state, as it will be very hard for you to step out of a comfortable environment likee windows which you have been seen in desktops, laptops since you were like 5 or 6 years old. I was like it though, I didn't knew what I should be doing, especially in hyprland, it was a lot easier to adapt when I was in cosmic, KDE, GNOME (yes I used those ofc). The black void evryone hyping about, will be proven true, your entire way of using a laptop will be re-wired. Although almost all apps used in windows can be installed the way of installing them will be very different based on your approach. If you install it through terminal, you have to use the package managers like <i>apt -for debain based distros</i>, <i>dnf - for fedora based distros</i>, <i>pacman - for arch based distros</i>, I use pacman to install applications as CachyOS is an arch based distro <b>(Yes, Pacman uses pacman)<\b>
-				</p>
-			
-				<br>
-
-				Wondering whats a distro? its just like flavours in Icecream, there are different flavours in linu, which are termed as distributions ie distros. BTW we can alos use the app installer like bazaar(KDE), cosmic store(cosmic), gnome store(GNOME) etc also for beginner friendly or rather non arch distros.
-
-				<br>
-
-				After getting through that tough phase of managing your computer you will start enjoying the linux and understand its alway has been microslop and the following points with respect to my own setup ie hyprland:
-
-				<ul>
-					<li>If a problem arises you exactly know where the problem is and where to rectify it.</li>
-					<li>You decide how your whole system looks and feels includeblur and animations.</li>
-					<li>Doors will be opened to many other desktop environments</li>
-				</ul>
-			</div>
-
-			<div class="log-body">
-				<h2>My Source</h2>
-
-				<!--TODO add lins to youtubers-->
-				<p>
-					There are many youtubers with some amazing contents to learn linux from and the ones which helped me to wrap my head around these warping amount of knowledge includes <a href="">Zei Bytes</a>&mdash is where evrything about hyprland started, kinda my starting point to a glorious purpose&mdash and <a href="">Bog</a>, these two is where I got interested about linux and to deep dive into it.
-				</p>
-				<br>
-				<p>
-					Then as days passed by, I started getting comfortable working with linux and found more awesome sources to learn linux which also includes youtube channels such as 
-					<ul>
+					<ul class="source-list">
 						<li>
+							<h3><a href="https://www.youtube.com/@Zeibytes">Zei Bytes</a></h3>
 							<p>
-								<a href="">Breads on Penguins</a> - The very best youtube channel that helped me understand many thing on linxu.
+								This is where my Hyprland journey started — pretty much my
+								starting point for what became a glorious purpose, probably
+								the most choatic of all but yeah.
 							</p>
 						</li>
-
+						<!-- <li> -->
+						<!-- 	<h3>Bog</h3> -->
+						<!-- 	<p> -->
+						<!-- 		Along with Zei Bytes, this channel helped spark my interest -->
+						<!-- 		in Linux and pushed me to explore it more deeply. -->
+						<!-- 	</p> -->
+						<!-- </li> -->
 						<li>
+							<h3><a href="https://www.youtube.com/@BreadOnPenguins">Bread On Penguins</a></h3>
 							<p>
-								<a href="">TypeCraft</a> - Another very best and informative you tube channel, explaining things, especially vital applications like NeoVim, Tmux, GNU Stow, Terminal emulators and many more, this and the above channel played a vital role in me building my own neovm config from scratch.
+								One of the best channels I've found for understanding
+								different aspects of Linux. It helped me make sense of
+								things I initially found confusing.
 							</p>
 						</li>
-
 						<li>
+							<h3><a href="https://www.youtube.com/@typecraft_dev/videos">TypeCraft</a></h3>
 							<p>
-								<a href="">Tony</a> - Probably the most favourite one of the internet, This channel is great at explaining som complex application and many desktop environments as simply as possible. He also posts videos about programming languages also which I am a fan of.
+								An informative channel covering tools such as Neovim, Tmux,
+								GNU Stow and terminal emulators. It played a major role in
+								helping me build my own Neovim configuration from scratch.
 							</p>
 						</li>
-
 						<li>
+							<h3><a href="https://www.youtube.com/@tony-btw">Tony</a></h3>
 							<p>
-								<a href="">Zei Bytes</a> - I follow a lot of content by this guy, the most chaotic one among all, and he is my introductionto arch linux and hyprland where I saw his and thought it was cool and jumped into it. He is the main reason to understand distro hopping and I genuinely think he is right.
+								Probably one of my favourite channels. Tony does a great job
+								of explaining complex applications and desktop environments
+								as simply as possible. He also covers programming languages,
+								which is another reason I enjoy his content.
 							</p>
 						</li>
 					</ul>
-				</p>
-				
+
+					<p>
+						Some more informational YouTubers include,
+					<ul>
+						<li>
+							<a href="https://www.youtube.com/@teej_dv">TJ DeVries</a>
+						</li>
+						<li>
+							<a href="https://www.youtube.com/@ReluctantAnarchist">Reluctant Anarchist</a>
+						</li>
+						<li>
+							<a href="https://www.youtube.com/@MichaelNROH">Micheal Horn</a>
+						</li>
+						<li>
+							<a href="https://www.youtube.com/@LinusTechTips">Linus Tech Tips</a>
+						</li>
+					</ul>
+					</p>
+					<!-- Add each creator's YouTube URL when you have it. -->
+				</section>
+
+				<section class="log-body">
+					<h2>Where I am now?</h2>
+					<p>
+						I recently installed Arch Linux and its in the list of one of most painful Linux distro to
+						install.
+						But yeah I successfully installed it and now daily driving it. Along with this I use some open
+						source
+						tools for my daily needs such as:
+					<ul>
+						<li>Zen as my browser.</li>
+						<li><a href="./nvim.html">Neovim</a> as my code editor.</li>
+						<li>Yazi (CLI) and Nautilus (GUI) as my file explorers</li>
+						<li>Kitty as my terminal emulator and Kitty is better than Ghostty (ragebaiting)</li>
+					</ul>
+					</p>
+
+					<p>
+						Thats all about my journey in Linux, thought of starting it as just another tool for my path and
+						my interests but ended up really loving it, nerding out again in my college after leaving it
+						rest for a long time. Really using it to a point its kinda part of my working.
+					</p>
+				</section>
+
+				<section class="log-body">
+					<h2>Merry Christmas 🎄🎅</h2>
+					<p>
+						For those who made it till the end, Merry Christmas to all, I hope this Christmas brings you
+						happiness, good memories and a little peace.
+					</p>
+
+					<p>
+						As Doctor Who once said, "We're all stories in the end. Just make it a good one, eh?"
+
+						Here's to more stories, more mistakes, more discoveries and, hopefully, fewer broken
+						configurations.
+
+						<br>
+
+						Wishing a Merry Christmas and a very Happy New Year to evreyone !!.
+					</p>
+				</section>
 			</div>
+		</article>
 	</main>
-	
 </body>
+
 </html>
